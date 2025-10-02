@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello China 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SimSun', serif;
+            background-color: #0f1a26;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        /* 背景山水画 */
+        .mountain-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800"><path fill="%231a2a3a" fill-opacity="1" d="M0,384L48,362.7C96,341,192,299,288,282.7C384,267,480,277,576,304C672,331,768,373,864,368C960,363,1056,311,1152,277.3C1248,245,1344,229,1392,221.3L1440,213.3L1440,800L1392,800C1344,800,1248,800,1152,800C1056,800,960,800,864,800C768,800,672,800,576,800C480,800,384,800,288,800C192,800,96,800,48,800L0,800Z"></path><path fill="%232d3a4a" fill-opacity="1" d="M0,416L48,405.3C96,395,192,373,288,368C384,363,480,373,576,394.7C672,416,768,448,864,437.3C960,427,1056,373,1152,341.3C1248,309,1344,299,1392,293.3L1440,288L1440,800L1392,800C1344,800,1248,800,1152,800C1056,800,960,800,864,800C768,800,672,800,576,800C480,800,384,800,288,800C192,800,96,800,48,800L0,800Z"></path><path fill="%234a5a6a" fill-opacity="1" d="M0,448L48,469.3C96,491,192,533,288,528C384,523,480,475,576,453.3C672,432,768,437,864,458.7C960,480,1056,517,1152,512C1248,507,1344,459,1392,437.3L1440,416L1440,800L1392,800C1344,800,1248,800,1152,800C1056,800,960,800,864,800C768,800,672,800,576,800C480,800,384,800,288,800C192,800,96,800,48,800L0,800Z"></path></svg>');
+            background-size: cover;
+            filter: brightness(0.6);
+            z-index: -2;
+        }
+
+        /* 云雾效果 */
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="60" viewBox="0 0 100 60"><defs><filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="5"/></filter></defs><circle cx="20" cy="30" r="15" fill="white" fill-opacity="0.2" filter="url(%23blur)"/><circle cx="50" cy="25" r="20" fill="white" fill-opacity="0.2" filter="url(%23blur)"/><circle cx="80" cy="35" r="18" fill="white" fill-opacity="0.2" filter="url(%23blur)"/></svg>');
+            background-repeat: repeat-x;
+            animation: cloudMove 60s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes cloudMove {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 0; }
+        }
+
+        /* 主标题 */
+        .title {
+            font-size: 6rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7), 0 0 5px rgba(255, 255, 255, 0.5);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: titleFadeIn 2s forwards;
+        }
+
+        @keyframes titleFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 副标题 */
+        .subtitle {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            animation: subtitleFadeIn 2s forwards 1s;
+        }
+
+        @keyframes subtitleFadeIn {
+            to { opacity: 1; }
+        }
+
+        /* 祝福语 */
+        .greeting {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            max-width: 800px;
+            text-align: center;
+            padding: 0 20px;
+            opacity: 0;
+            animation: greetingFadeIn 2s forwards 2s;
+        }
+
+        @keyframes greetingFadeIn {
+            to { opacity: 1; }
+        }
+
+        /* 福字飘落动画 */
+        .fu {
+            position: absolute;
+            font-size: 2rem;
+            color: #ffd700;
+            opacity: 0.8;
+            text-shadow: 0 0 5px #fff;
+            animation: fuFall linear infinite;
+        }
+
+        @keyframes fuFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="mountain-bg"></div>
+        <div class="clouds"></div>
+        
+        <h1 class="title">Hello China 2025</h1>
+        <p class="subtitle">山河壮丽，国泰民安</p >
+        
+        <div class="greeting">
+            愿以吾辈之青春，护卫这锦绣山河。<br>
+            祝祖国繁荣昌盛，人民幸福安康！<br>
+            山河无恙，人间皆安，盛世如愿！
+        </div>
+    </div>
+
+    <script>
+        // 创建飘落的福字
+        function createFu() {
+            const fu = document.createElement('div');
+            fu.className = 'fu';
+            fu.textContent = '福';
+            
+            // 随机位置和动画时长
+            fu.style.left = Math.random() * 100 + 'vw';
+            fu.style.animationDuration = Math.random() * 10 + 15 + 's';
+            fu.style.animationDelay = Math.random() * 5 + 's';
+            fu.style.fontSize = Math.random() * 1.5 + 1 + 'rem';
+            
+            document.body.appendChild(fu);
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                fu.remove();
+            }, parseFloat(fu.style.animationDuration) * 1000);
+        }
+
+        // 每隔一段时间创建一个福字
+        setInterval(createFu, 1000);
+        // 初始创建一批
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFu, i * 500);
+        }
+    </script>
+</body>
+</html>
